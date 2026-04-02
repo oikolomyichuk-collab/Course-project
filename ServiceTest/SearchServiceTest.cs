@@ -24,7 +24,7 @@ namespace ServiceTest
                 new Category(2, "Category 2", "Description 2")
             };
 
-            var service = new SearchService(orders, categories);  // Инициализируем SearchService с заказами и категориями
+            var service = new SearchService(orders, categories);
             var keyword = "Test";
 
             // Act
@@ -39,14 +39,14 @@ namespace ServiceTest
         public void SearchCategories_ShouldReturnCategories_WhenKeywordMatches()
         {
             // Arrange
-            var orders = new List<Order>();  // Пустой список заказов
+            var orders = new List<Order>(); 
             var categories = new List<Category>
             {
                 new Category(1, "Test Category 1", "Description 1"),
                 new Category(2, "Another Test Category", "Description 2"),
             };
 
-            var service = new SearchService(orders, categories);  // Инициализируем SearchService с заказами и категориями
+            var service = new SearchService(orders, categories);
             var keyword = "Test";
 
             // Act

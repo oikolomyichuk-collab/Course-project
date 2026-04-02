@@ -25,8 +25,6 @@ namespace ServiceTest
 
             // Assert
             Assert.IsTrue(result);
-
-            // Verify that the user was added to the list
             var addedUser = platformManager.Users.FirstOrDefault(u => u.Name == user.Name);
             Assert.IsNotNull(addedUser);
         }

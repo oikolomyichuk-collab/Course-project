@@ -7,8 +7,8 @@ namespace Service.Services
     // Клас для реалізації сервісу пошуку
     public class SearchService : ISearchService
     {
-        private List<Order> allOrders;  // Список всіх замовлень
-        private List<Category> allCategories;  // Список всіх категорій
+        private List<Order> allOrders;  
+        private List<Category> allCategories; 
 
         // Конструктор для ініціалізації списків
         public SearchService(List<Order> orders, List<Category> categories)
@@ -21,7 +21,7 @@ namespace Service.Services
         public List<Order> SearchOrders(string keyword)
         {
             if (string.IsNullOrEmpty(keyword))
-                return new List<Order>(); // Якщо ключове слово порожнє, повертаємо порожній список
+                return new List<Order>();
 
             // Використовую LINQ для пошуку замовлень по ключовому слову в назві та описі
             var results = allOrders
@@ -36,7 +36,7 @@ namespace Service.Services
         public List<Category> SearchCategories(string keyword)
         {
             if (string.IsNullOrEmpty(keyword))
-                return new List<Category>(); // Якщо ключове слово порожнє, повертаємо порожній список
+                return new List<Category>();
 
             // Використовую LINQ для пошуку категорій по ключовому слову в назві
             var results = allCategories
