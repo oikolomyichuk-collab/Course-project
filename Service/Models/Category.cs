@@ -12,24 +12,25 @@ namespace Service.Models
         // Назва категорії
         public string Name { get; set; }
 
-        // Опис категорії
-        public string Description { get; set; }
-
         public List<Order> Orders { get; set; } = new List<Order>();
 
-        public Category( int id, string name, string description)
+        public Category(string name)
         {
-            if (id == 0)
-            {
-                Id = _nextId++; 
-            }
-            else
-            {
-                Id = id;
-            }
+            Id = _nextId++;
             Name = name;
-            Description = description;
+        }
 
+        public Category(int id, string name)
+        {
+            Id = id;
+            Name = name;
+
+            if (id >= _nextId)
+                _nextId = id + 1;
+        }
+
+        public Category()
+        {
         }
 
         public void AddOrder(Order order)
@@ -42,7 +43,7 @@ namespace Service.Models
 
         public string GetCategoryInfo()
         {
-            return $" Категорія: {Name} , Опис: {Description}, Кількість оголошень {Orders.Count}";
+            return $" Категорія: {Name}, Кількість оголошень {Orders.Count}";
         }
 
 

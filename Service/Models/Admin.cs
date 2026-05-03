@@ -1,95 +1,64 @@
 ﻿using Service.Models;
+using System.Collections.Generic;
+using System.Linq;
 
-public class Admin : User
+namespace Service.Models
 {
-    public List<Category> Categories { get; set; } = new List<Category>();
-    private Dictionary<int, Category> categoryLookup = new Dictionary<int, Category>();
-    
-    public Admin(string name) : base(name) { }
-
-    // Видалення будь-якої послуги із системи
-    public bool DeleteAnyOrder(Order order, List<Order> orders)
+    public class Admin : User
     {
-        if (order == null || orders == null || !orders.Contains(order))
-            return false;
+        private List<Category> categories = new();
 
-        orders.Remove(order);
-        return !orders.Contains(order);
-    }
+        public Admin(string name) : base(name) { }
 
-    // Додавання категорії послуг
-    public bool AddCategory(Category category)
-    {
-        if (category == null || string.IsNullOrWhiteSpace(category.Name))
-            return false;
-
-        if (Categories.Any(c => c.Id == category.Id))
-            return false;
-
-        Categories.Add(category);
-        categoryLookup[category.Id] = category;
-        return true;
-    }
-
-    // Редагування категорії послуг
-    public bool EditCategory(Category category)
-    {
-        if (category == null || string.IsNullOrWhiteSpace(category.Name))
-            return false;
-
-        var existingCategory = Categories.FirstOrDefault(c => c.Id == category.Id);
-        if (existingCategory == null)
-            return false;
-
-        existingCategory.Name = category.Name;
-        existingCategory.Description = category.Description;
-        return true;
-    }
-
-    // Видалення категорії послуг
-    public bool DeleteCategory(Category category)
-    {
-        if (category == null)
-            return false;
-
-        var existingCategory = Categories.FirstOrDefault(c => c.Id == category.Id);
-        if (existingCategory == null)
-            return false;
-
-        Categories.Remove(existingCategory);
-        categoryLookup.Remove(category.Id);
-
-        if (Categories.Contains(existingCategory))
+        public bool DeleteAnyOrder(Order order, List<Order> orders)
         {
-            return false;
+            if (order == null || orders == null)
+                return false;
+
+            return orders.Remove(order);
         }
 
-        return true;
-    }
+        public bool AddCategory(Category category)
+        {
+            if (category == null || string.IsNullOrWhiteSpace(category.Name))
+                return false;
 
-    // Блокування користувача
-    public bool BlockUser(User user)
-    {
-        if (user == null)
-            return false;
+            if (categories.Any(c => c.Id == category.Id))
+                return false;
 
-        if (user.IsBlocked)
-            return false;
+            categories.Add(category);
+            return true;
+        }
 
-        user.IsBlocked = true;
-        return true;
-    }
+        public bool EditCategory(Category updatedCategory)
+        {
+            if (updatedCategory == null)
+                return false;
 
-    // Розблокування користувача
-    public bool UnblockUser(User user)
-    {
-        if (user == null)
-            return false;
+            var existing = categories.FirstOrDefault(c => c.Id == updatedCategory.Id);
 
-        if (!user.IsBlocked)
-            return false;
+            if (existing == null)
+                return false;
 
-        user.IsBlocked = false;
-        return true;
+            existing.Name = updatedCategory.Name;
+            return true;
+        }
+
+        public bool DeleteCategory(Category category)
+        {
+            if (category == null)
+                return false;
+
+            return categories.Remove(category);
+        }
+
+        public bool BlockUser(User user)
+        {
+            if (user == null || user.IsBlocked)
+                return false;
+
+            user.IsBlocked = true;
+            return true;
+        }
     }
 }

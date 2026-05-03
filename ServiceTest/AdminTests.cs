@@ -12,8 +12,8 @@ namespace ServiceTest
         {
             // Arrange
             var admin = new Admin("AdminTest1");
-            var category = new Category(1, "Test Category", "Test description");
-            var order = new Order ("Test", "Test", category, 100.00m);
+            var category = new Category(1, "Test Category");
+            var order = new Order("Test", "Test", category, 100.00m);
             var orders = new List<Order> { order };
 
             // Act
@@ -28,13 +28,13 @@ namespace ServiceTest
         {
             // Arrange
             var admin = new Admin("AdminTest1");
-            var category = new Category(1, "Test Category", "Test description");
+            var category = new Category(1, "Test Category");
+
             // Act
             var result = admin.AddCategory(category);
 
             // Assert
-            Assert.IsTrue(result, "Category should be added successfully.");
-            
+            Assert.IsTrue(result);
         }
 
         [TestMethod]
@@ -42,11 +42,9 @@ namespace ServiceTest
         {
             // Arrange
             var admin = new Admin("AdminTest1");
-            var category = new Category(1, "Test Category", "Test description");
-
+            var category = new Category(1, "Test Category");
             admin.AddCategory(category);
-
-            var updatedCategory = new Category(1, "Test Category1", "Test description1");
+            var updatedCategory = new Category(1, "Updated Category");
 
             // Act
             var result = admin.EditCategory(updatedCategory);
@@ -60,8 +58,7 @@ namespace ServiceTest
         {
             // Arrange
             var admin = new Admin("AdminTest1");
-            var category = new Category(1, "Test Category", "Test description");
-
+            var category = new Category(1, "Test Category");
             admin.AddCategory(category);
 
             // Act
@@ -83,7 +80,7 @@ namespace ServiceTest
 
             // Assert
             Assert.IsTrue(result);
+            Assert.IsTrue(user.IsBlocked);
         }
-        
     }
 }

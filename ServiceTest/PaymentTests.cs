@@ -1,7 +1,6 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Service.Enums;
 using Service.Models;
-using System.Xml.Linq;
 
 namespace ServiceTest
 {
@@ -9,7 +8,7 @@ namespace ServiceTest
     public class PaymentTests
     {
         [TestMethod]
-        public void ProcessPayment_ShouldReturnStatus()
+        public void ProcessPayment_ShouldReturnTrue()
         {
             // Arrange
             var payment = new Payment
@@ -18,11 +17,11 @@ namespace ServiceTest
             };
 
             // Act
-            var result = payment.ProcessPayment(PaymentStatus.Paid);  
+            var result = payment.ProcessPayment(PaymentStatus.Paid);
+
             // Assert
             Assert.IsTrue(result);
             Assert.AreEqual(PaymentStatus.Paid, payment.Status);
         }
-
     }
 }

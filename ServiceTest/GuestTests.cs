@@ -1,6 +1,5 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Service.Models;
-using System.Xml.Linq;
 
 namespace ServiceTest
 {
@@ -8,7 +7,7 @@ namespace ServiceTest
     public class GuestTests
     {
         [TestMethod]
-        public void ViewServices_ShouldReturnServices()
+        public void ViewServices_ShouldReturnTrue()
         {
             // Arrange
             var user = new Guest();
@@ -21,12 +20,12 @@ namespace ServiceTest
         }
 
         [TestMethod]
-        public void SearchServices_ShouldReturnServices()
+        public void SearchServices_ShouldReturnTrue()
         {
             // Arrange
             var user = new Guest();
             var keyword = "Test";
-                
+
             // Act
             var result = user.SearchServices(keyword);
 
@@ -46,8 +45,5 @@ namespace ServiceTest
             // Assert
             Assert.IsNotNull(result);
         }
-
-
-
     }
 }

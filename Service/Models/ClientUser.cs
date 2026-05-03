@@ -1,6 +1,5 @@
 ﻿using Service.Enums;
 using System.Collections.Generic;
-using System.ComponentModel;
 
 namespace Service.Models
 {
@@ -15,87 +14,103 @@ namespace Service.Models
         // Список замовлень користувача
         public List<Order> Orders { get; set; } = new List<Order>();
 
+        public ClientUser(string name) : base(name) { }
+
         // Створення нової послуги
         public Order CreateOrder(string title, string description, Category category, decimal price)
         {
-            var new_order = new Order(title, description, category, price)
-            {
+            if (string.IsNullOrWhiteSpace(title) ||
+                string.IsNullOrWhiteSpace(description) ||
+                category == null ||
+                price <= 0)
+                return null;
 
+            var order = new Order(title, description, category, price)
+            {
                 Status = OrderStatus.New,
                 Creator = this
-
             };
 
-            Orders.Add(new_order);
-            return new_order;
-
+            Orders.Add(order);
+            return order;
         }
 
-        public ClientUser(string name) : base(name) { }
-
         // Скасування послуги
-        public bool  CancelOrder(Order order)
+        public bool CancelOrder(Order order)
         {
-            if (order.Creator == this)
-            {
-                order.Status = OrderStatus.Cancelled;
-                return true;
-            }
+            if (order == null || order.Creator != this)
+                return false;
 
-            return false;
+            if (order.Status == OrderStatus.Completed)
+                return false;
+
+            order.Status = OrderStatus.Cancelled;
+            return true;
         }
 
         // Видалення власної послуги
         public bool DeleteOrder(Order order)
         {
-            if (order.Creator == this)
-            {
-                Orders.Remove(order);
-                return true;
-            }
+            if (order == null || order.Creator != this)
+                return false;
 
-            return false;
+            return Orders.Remove(order);
         }
 
         // Оплата послуги
         public bool PayOrder(Order order)
         {
-            if (order.PaymentStatus == PaymentStatus.Pending)
-            {
-                order.PaymentStatus = PaymentStatus.Paid;
-                this.Balance -= order.Price;
-                return true;
-            }
-            return false;
+            if (order == null)
+                return false;
+
+            if (order.PaymentStatus != PaymentStatus.Pending)
+                return false;
+
+            if (Balance < order.Price)
+                return false;
+
+            Balance -= order.Price;
+            order.PaymentStatus = PaymentStatus.Paid;
+
+            return true;
         }
 
         // Прийняття послуги
         public bool AcceptOrder(Order order)
         {
-            if (order.Status == OrderStatus.New && order.Creator != this)
-            {
-                order.Client = this;
-                order.Status = OrderStatus.InProgress;
-                return true;
+            if (order == null)
+                return false;
 
-            }
-            return false;
+            if (order.Status != OrderStatus.New)
+                return false;
+
+            if (order.Creator == this)
+                return false;
+
+            order.Client = this;
+            order.Status = OrderStatus.InProgress;
+
+            return true;
         }
 
-        // Отримання оплати за виконану послуги
+        // Отримання оплати (упрощённая версия)
         public bool ReceivePayment(Payment payment)
         {
+            if (payment == null)
+                return false;
+
             if (payment.Method == PaymentMethod.Cash)
             {
                 payment.Status = PaymentStatus.Paid_Cash;
                 return true;
             }
 
-            else if (payment.Method == PaymentMethod.Card) 
+            if (payment.Method == PaymentMethod.Card)
             {
                 payment.Status = PaymentStatus.Paid;
                 return true;
             }
+
             return false;
         }
     }

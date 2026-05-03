@@ -1,7 +1,6 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Service.Enums;
 using Service.Models;
-using System.Xml.Linq;
 
 namespace ServiceTest
 {
@@ -12,14 +11,14 @@ namespace ServiceTest
         public void ChangeStatus_ShouldReturnTrue()
         {
             // Arrange
-            var order = new Order("Test Order", "Test Description", new Category(1, "Category", "Description"), 100.00m);
-            order.Status = OrderStatus.New;
+            var order = new Order("Test Order", "Test Description", new Category(1, "Category"), 100.00m);
 
             // Act
             var result = order.ChangeStatus(OrderStatus.InProgress);
 
             // Assert
-            Assert.IsTrue(result, "Status should be changed successfully.");
+            Assert.IsTrue(result);
+            Assert.AreEqual(OrderStatus.InProgress, order.Status);
         }
     }
 }

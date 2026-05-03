@@ -1,37 +1,33 @@
-﻿namespace Service.Models
+﻿using Service.Models;
+
+namespace Service.Models
 {
     public class Guest : User
     {
-        public Guest(string name = "Guest") : base(name = "Guest") { }
+        public Guest(string name = "Guest") : base(name) { }
 
-        // Перегляд списку послуг
         public bool ViewServices()
         {
             return true;
         }
 
-        // Пошук послуг за назвою
         public bool SearchServices(string keyword)
         {
-            if (string.IsNullOrWhiteSpace(keyword))
-                return false;
-            
-            return true;
+            return !string.IsNullOrWhiteSpace(keyword);
         }
 
-        // Реєстрація нового користувача
         public ClientUser Register(string name, string login, string password)
         {
-            if (string.IsNullOrWhiteSpace(name) || string.IsNullOrWhiteSpace(login) || string.IsNullOrWhiteSpace(password))
-                return null; 
+            if (string.IsNullOrWhiteSpace(name) ||
+                string.IsNullOrWhiteSpace(login) ||
+                string.IsNullOrWhiteSpace(password))
+                return null;
 
-            var clientUser = new ClientUser(name)
+            return new ClientUser(name)
             {
                 Login = login,
                 Password = password
             };
-
-            return clientUser;
         }
     }
 }

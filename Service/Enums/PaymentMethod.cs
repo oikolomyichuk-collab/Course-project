@@ -1,8 +1,12 @@
 ﻿namespace Service.Enums
 {
-    // Перелік можливих способів оплати
+    /// <summary>
+    /// Перелік можливих способів оплати
+    /// </summary>
     public enum PaymentMethod
     {
+        
+
         Card,
         Cash
     }

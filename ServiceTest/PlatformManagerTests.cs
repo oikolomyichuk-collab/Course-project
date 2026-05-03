@@ -1,8 +1,7 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Service.Enums;
 using Service.Models;
 using Service.Services;
-using System.Xml.Linq;
+using System.Linq;
 
 namespace ServiceTest
 {
@@ -13,20 +12,19 @@ namespace ServiceTest
         public void AddUser_ShouldReturnTrue()
         {
             // Arrange
-            var platformManager = new PlatformManager();
+            var manager = new PlatformManager();
             var user = new ClientUser("UserTest1")
             {
-                Login = "user_test1",
+                Login = "unique_login",
                 Password = "Password123"
             };
 
             // Act
-            var result = platformManager.AddUser(user);
+            var result = manager.AddUser(user);
 
             // Assert
             Assert.IsTrue(result);
-            var addedUser = platformManager.Users.FirstOrDefault(u => u.Name == user.Name);
-            Assert.IsNotNull(addedUser);
+            Assert.IsNotNull(manager.Users.FirstOrDefault(u => u.Login == "unique_login"));
         }
 
         [TestMethod]
@@ -34,8 +32,8 @@ namespace ServiceTest
         {
             // Arrange
             var manager = new PlatformManager();
-            var category = new Category(1, "Test Category", "Test description");
-            var order = new Order("Test", "Test", category, 100.00m);
+            var category = new Category(1, "Test Category");
+            var order = new Order("Unique Order", "Test", category, 100.00m);
 
             // Act
             var result = manager.AddOrder(order);
@@ -49,7 +47,7 @@ namespace ServiceTest
         {
             // Arrange
             var manager = new PlatformManager();
-            var category = new Category(1, "Test Category", "Test description");
+            var category = new Category(999, "Unique Category");
 
             // Act
             var result = manager.AddCategory(category);
@@ -63,8 +61,8 @@ namespace ServiceTest
         {
             // Arrange
             var manager = new PlatformManager();
-            var category = new Category(1, "Test Category", "Test description");
-            var order = new Order("Test", "Test", category, 100.00m);
+            var category = new Category(1, "Test Category");
+            var order = new Order("OrderToRemove", "Test", category, 100.00m);
 
             manager.AddOrder(order);
 
@@ -74,6 +72,5 @@ namespace ServiceTest
             // Assert
             Assert.IsTrue(result);
         }
-
     }
 }
