@@ -84,6 +84,12 @@ namespace WinFormsApp1
 
         private void button2_Click(object sender, EventArgs e)
         {
+            if (currentUser == null || currentUser is Guest)
+            {
+                MessageBox.Show("Для замовлення потрібно увійти в систему!");
+                return;
+            }
+
             RadioButton selectedRadio = null;
 
             if (radioButton1.Checked)
