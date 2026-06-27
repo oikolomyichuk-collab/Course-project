@@ -1,0 +1,90 @@
+diff --git a/Service/Models/Admin.cs b/Service/Models/Admin.cs
+index e80c049..14b0a1d 100644
+--- a/Service/Models/Admin.cs
++++ b/Service/Models/Admin.cs
+@@ -61,4 +61,6 @@ namespace Service.Models
+             return true;
+         }
+     }
+-}
+\ No newline at end of file
++}
++
++// Тимчасовий коментар для перевірки команди git stash
+\ No newline at end of file
+diff --git a/ServiceTest/PlatformManagerTests.cs b/ServiceTest/PlatformManagerTests.cs
+index 99d2c38..063700a 100644
+--- a/ServiceTest/PlatformManagerTests.cs
++++ b/ServiceTest/PlatformManagerTests.cs
+@@ -1,6 +1,7 @@
+ ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+ using Service.Models;
+ using Service.Services;
++using System;
+ using System.Linq;
+ 
+ namespace ServiceTest
+@@ -13,9 +14,13 @@ namespace ServiceTest
+         {
+             // Arrange
+             var manager = new PlatformManager();
++            // Генеруємо випадковий логін, щоб тест ніколи не дублювався в файлі
++            string uniqueLogin = "user_" + Guid.NewGuid().ToString().Substring(0, 8);
++
+             var user = new ClientUser("UserTest1")
+             {
+-                Login = "unique_login",
++                Id = new Random().Next(1000, 99999),
++                Login = uniqueLogin,
+                 Password = "Password123"
+             };
+ 
+@@ -24,7 +29,7 @@ namespace ServiceTest
+ 
+             // Assert
+             Assert.IsTrue(result);
+-            Assert.IsNotNull(manager.Users.FirstOrDefault(u => u.Login == "unique_login"));
++            Assert.IsNotNull(manager.Users.FirstOrDefault(u => u.Login == uniqueLogin));
+         }
+ 
+         [TestMethod]
+@@ -32,8 +37,12 @@ namespace ServiceTest
+         {
+             // Arrange
+             var manager = new PlatformManager();
+-            var category = new Category(1, "Test Category");
+-            var order = new Order("Unique Order", "Test", category, 100.00m);
++            int uniqueId = new Random().Next(1000, 99999);
++            var category = new Category(uniqueId, "Test Category");
++            var order = new Order("Order_" + uniqueId, "Test", category, 100.00m)
++            {
++                Id = uniqueId
++            };
+ 
+             // Act
+             var result = manager.AddOrder(order);
+@@ -47,7 +56,8 @@ namespace ServiceTest
+         {
+             // Arrange
+             var manager = new PlatformManager();
+-            var category = new Category(999, "Unique Category");
++            int uniqueId = new Random().Next(1000, 99999);
++            var category = new Category(uniqueId, "Category_" + uniqueId);
+ 
+             // Act
+             var result = manager.AddCategory(category);
+@@ -61,8 +71,12 @@ namespace ServiceTest
+         {
+             // Arrange
+             var manager = new PlatformManager();
+-            var category = new Category(1, "Test Category");
+-            var order = new Order("OrderToRemove", "Test", category, 100.00m);
++            int uniqueId = new Random().Next(1000, 99999);
++            var category = new Category(uniqueId, "Test Category");
++            var order = new Order("OrderToRemove_" + uniqueId, "Test", category, 100.00m)
++            {
++                Id = uniqueId
++            };
+ 
+             manager.AddOrder(order);
+ 
