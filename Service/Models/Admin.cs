@@ -62,3 +62,5 @@ namespace Service.Models
         }
     }
 }
+
+// Тимчасовий коментар для перевірки команди git stash
